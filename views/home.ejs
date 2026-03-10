@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #4a4a4a;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="url"] {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input[type="url"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+        }
+
+        button {
+            padding: 14px 22px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(118,75,162,0.4);
+        }
+
+        .result {
+            margin-top: 30px;
+        }
+
+        .result h2 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #444;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: #f7f7fb;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        li span {
+            display: block;
+            font-size: 13px;
+            color: #555;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔗 URL Shortener</h1>
+        <p>Paste your long URL and get a short, shareable link instantly</p>
+
+        <!-- Form -->
+        <form action="/url" method="POST">
+            <input 
+                type="url" 
+                name="url" 
+                placeholder="https://example.com"
+                required
+            >
+            <button type="submit">Shorten</button>
+        </form>
+
+        <!-- Generated URLs -->
+        <% if (typeof urls !== "undefined" && urls.length > 0) { %>
+            <div class="result">
+                <h2>✨ Generated Links</h2>
+                <ul>
+                    <% urls.forEach(url => { %>
+                        <li>
+                            <span><strong>Short ID:</strong> <%= url.shortID %></span>
+                            <span><strong>Original:</strong> <%= url.redirectURL %></span>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+    </div>
+
+</body>
+</html>
